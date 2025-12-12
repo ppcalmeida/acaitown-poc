@@ -1,29 +1,33 @@
+CREATE DATABASE AcaiTown_PoC;
+USE AcaiTown_PoC;
+CREATE TABLE categorias (
+  id_categoria INT PRIMARY KEY AUTO_INCREMENT,
+  nome_categoria VARCHAR(80) NOT NULL
+);
 
-# PoC - Banco de Dados Açaí Town (Modelo To-Be)
+CREATE TABLE produtos (
+  id_produto INT PRIMARY KEY AUTO_INCREMENT,
+  nome VARCHAR(120) NOT NULL,
+  descricao TEXT,
+  id_categoria INT,
+  preco_venda DECIMAL(10,2),
+  status VARCHAR(20),
+  FOREIGN KEY (id_categoria) REFERENCES categorias(id_categoria)
+);
 
-📍 **Status:** CONCLUÍDO E TESTADO
+CREATE TABLE movimentacao_estoque (
+  id_mov INT PRIMARY KEY AUTO_INCREMENT,
+  id_produto INT,
+  tipo_mov ENUM('ENTRADA','SAIDA'),
+  quantidade INT NOT NULL,
+  data_mov DATE NOT NULL,
+  FOREIGN KEY (id_produto) REFERENCES produtos(id_produto)
+);
+INSERT INTO categorias (nome_categoria)
+VALUES ('Açaí'), ('Complementos'), ('Bebidas');
 
-Este repositório contém os scripts oficiais usados na Prova de Conceito da FATEC Tatuí.
-
-## 🔹 Conteúdo
-- `poc_acaitown.sql` — criação das tabelas normalizadas + inserts + testes.
-
-## 🔹 Evidências de Funcionamento
-As tabelas foram criadas e populadas com sucesso em um ambiente PostgreSQL (NeonDB).
-
-Exemplo de teste utilizado:
-
-```sql
-SELECT p.nome, m.tipo_mov, m.quantidade, m.data_mov
-FROM movimentacao_estoque m
-JOIN produtos p ON p.id_produto = m.id_produto;
-```
-
-## 🔗 Como usar
-1. Abra seu banco PostgreSQL.
-2. Execute o arquivo `poc_acaitown.sql`.
-3. Rode as consultas de teste.
-4. Confirme o funcionamento do modelo To-Be.
-
----
-✔ Este repositório serve como prova formal da PoC.
+INSERT INTO produtos (nome, descricao, id_categoria, preco_venda, status)
+VALUES
+('Açaí 500ml', 'Pote Tradicional', 1, 18.00, 'ATIVO'),
+('Morango', 'Complemento fresco', 2, 4.50, 'ATIVO'),
+('Guaraná 350ml', 'Refrigerante lata', 3, 6.00, 'ATIVO');
